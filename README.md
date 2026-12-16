@@ -25,7 +25,14 @@ Any static server works; for example `npx serve .` serves on port 3000.
 ## Sketches
 
 - [lore-map](lore-map/): a clickable early-90s-RPG-style island map with points of interest.
+- [grocery](grocery/): *Clean-up on Aisle 3*, a top-down early-90s-RPG-style game. Mop spills, return carts and stop shoplifters in a grocery store. Linked from the lore-map's Grocery.
+
+Code shared between sketches lives in [common](common/).
 
 ## Contributing
 
-Create a new directory for a new sketch.
+Create a new directory for a new sketch. When a second sketch needs code that
+one already has, move that code into `common/` instead of copying it (see
+[common/README.md](common/README.md)).
+
+Each sketch, and `common/`, has its own tests: `cd <dir> && npm test`.
