@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>grocery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="../common/retro.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="screen">
+    <canvas id="view"></canvas>
+
+    <div id="hud">
+      <span id="hud-score"></span>
+      <span id="hud-time"></span>
+      <span id="hud-hands"></span>
+    </div>
+    <div id="message" class="box" hidden></div>
+    <div id="hint">WASD MOVE · E GRAB · SPACE MOP/STOP</div>
+
+    <div id="intro" class="box panel">
+      <h2>CLEAN-UP ON AISLE 3</h2>
+      <p>Your shift at the grocery store is starting.
+Keep the shoppers safe and moving:
+
+· Fetch the MOP BUCKET from the closet
+  (top left) and mop up spills.
+· Push abandoned carts back to the CARTS
+  corral by the doors.
+· When the camera flashes red, stop the
+  thief before they reach the doors.
+  You need free hands for carts and thieves.
+
+WASD  move        E      grab / set down
+SPACE mop / stop  ESC    pause</p>
+      <p class="prompt">▶ PRESS SPACE TO START</p>
+      <a class="map-link" href="../lore-map/">◀ BACK TO MAP</a>
+    </div>
+
+    <div id="pause" class="box panel" hidden>
+      <h2>PAUSED</h2>
+      <p class="prompt">▶ ESC TO RESUME · R TO RESTART</p>
+    </div>
+
+    <div id="results" class="box panel" hidden>
+      <h2>SHIFT OVER</h2>
+      <p id="results-text"></p>
+      <p class="prompt">▶ PRESS R TO WORK ANOTHER SHIFT</p>
+      <a class="map-link" href="../lore-map/">◀ BACK TO MAP</a>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

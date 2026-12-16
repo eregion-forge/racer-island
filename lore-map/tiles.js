@@ -1,13 +1,15 @@
 /**
  * Procedural 16x16 pixel-art tiles, drawn with fillRect onto a 2D canvas.
  *
- * Every tile drawer receives a painter `g` scoped to one tile:
+ * Every tile drawer receives a painter `g` (tilePainter in ../common/pixel-art.js)
+ * scoped to one tile:
  *   g.px(x, y, w, h, color)  fill a rect in tile-local pixels (0..15)
  *   g.rnd(i)                 stable pseudo-random number in [0, 1) for this tile
  *   g.near(dx, dy)           character of a neighbouring tile
  *   g.frame                  animation frame (only matters for ANIMATED tiles)
  */
 import { MAP, TILE, WATER, charAt } from './map.js';
+import { tilePainter, spans, speckle } from '../common/pixel-art.js';
 
 /** A small fixed palette, in the spirit of 8-bit consoles. */
 export const PALETTE = {
@@ -32,42 +34,7 @@ export const PALETTE = {
 };
 const P = PALETTE;
 
-/** Deterministic hash of (x, y, salt) -> [0, 1). Keeps tile detail stable between redraws. */
-function hash(x, y, salt) {
-  let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(salt + 1, 2246822519);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
-function painter(ctx, tx, ty, frame) {
-  const ox = tx * TILE;
-  const oy = ty * TILE;
-  return {
-    frame,
-    px(x, y, w, h, color) {
-      ctx.fillStyle = color;
-      ctx.fillRect(ox + x, oy + y, w, h);
-    },
-    rnd: (i) => hash(tx, ty, i),
-    near: (dx, dy) => charAt(tx + dx, ty + dy),
-  };
-}
-
 // ---- drawing helpers -------------------------------------------------------
-
-/** Fill horizontal spans: rows[i] = [x0, x1] (inclusive) at y = top + i. */
-function spans(g, top, rows, color) {
-  rows.forEach(([x0, x1], i) => g.px(x0, top + i, x1 - x0 + 1, 1, color));
-}
-
-/** Scatter `count` w x h dots of `color` at stable random spots. */
-function speckle(g, color, count, salt, w = 1, h = 1) {
-  for (let i = 0; i < count; i++) {
-    const x = Math.floor(g.rnd(salt + i * 2) * (17 - w));
-    const y = Math.floor(g.rnd(salt + i * 2 + 1) * (17 - h));
-    g.px(x, y, w, h, color);
-  }
-}
 
 const DIRS = [[0, -1], [0, 1], [-1, 0], [1, 0]]; // up, down, left, right
 
@@ -523,7 +490,7 @@ const ANIMATED = new Set(['~', 'w', 'H', 'K', 'Y', 'D']);
 
 function drawTiles(ctx, frame, only) {
   MAP.forEach((row, ty) => [...row].forEach((ch, tx) => {
-    if (!only || only.has(ch)) DRAWERS[ch](painter(ctx, tx, ty, frame));
+    if (!only || only.has(ch)) DRAWERS[ch](tilePainter(ctx, tx, ty, { tile: TILE, frame, near: charAt }));
   }));
 }
 

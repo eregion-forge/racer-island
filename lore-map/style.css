@@ -1,43 +1,5 @@
-/* The whole "screen" is laid out at the map's logical resolution (set from
-   main.js) and scaled to fit the window as one unit, so the map and the UI
-   scale together. */
-html, body {
-  margin: 0;
-  height: 100%;
-  background: #000;
-  overflow: hidden;
-}
-
-#screen {
-  --scale: 1;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) scale(var(--scale));
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  line-height: 12px;
-  color: #f8f8f8;
-  user-select: none;
-}
-
-#map {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-
-/* Classic RPG text box: black panel, white border, black outline. */
-.box {
-  position: absolute;
-  background: #000;
-  border: 2px solid #f8f8f8;
-  box-shadow: 0 0 0 2px #000;
-  border-radius: 2px;
-}
-
-[hidden] { display: none !important; }
+/* Shared base styles (screen scaling, pixelated canvas, .box, blink) are in
+   ../common/retro.css. Below: lore-map's own UI. */
 
 #label {
   bottom: 6px;
@@ -105,5 +67,3 @@ html, body {
   color: #686868;
   cursor: default;
 }
-
-@keyframes blink { 50% { visibility: hidden; } }

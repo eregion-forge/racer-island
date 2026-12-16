@@ -10,8 +10,8 @@ No build step and no dependencies to install. three.js is loaded from a CDN
 through an import map, so the page needs a network connection and must be
 served over HTTP (ES modules don't load from `file://`).
 
-Serve the **repo root**, not `lore-map/`, so that the Visit links to sibling
-sketch directories (`../<poi-id>/`) can be reached:
+Serve the **repo root**, not `lore-map/`, so that the shared `../common/` code
+and the Visit links to sibling sketch directories (`../<poi-id>/`) can be reached:
 
 ```sh
 cd 3js-sketches
@@ -104,7 +104,7 @@ text box.
 ## Place pages (Visit)
 
 Each POI in `pois.js` has `visit: '../<id>/'`, its own sibling sketch
-directory, e.g. `3js-sketches/junk-yard/index.html`. None exist yet.
+directory, e.g. `3js-sketches/junk-yard/index.html`. So far only [grocery](../grocery/) exists.
 
 - When a box opens, the map sends a `HEAD` request for that page. **Visit is
   enabled only if the page exists**, so the button lights up as soon as you

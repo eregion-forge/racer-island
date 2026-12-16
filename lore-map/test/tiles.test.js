@@ -2,12 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DRAWERS, drawMap, drawAnimatedTiles } from '../tiles.js';
 import { LEGEND, TILE, WIDTH, HEIGHT } from '../map.js';
-
-/** A stand-in 2D context that records fillRect calls. */
-function fakeContext() {
-  const rects = [];
-  return { rects, fillStyle: '', fillRect(x, y, w, h) { rects.push({ x, y, w, h, color: this.fillStyle }); } };
-}
+import { fakeContext } from '../../common/test/fake-context.js';
 
 test('every legend character has a drawer', () => {
   for (const ch of Object.keys(LEGEND)) assert.equal(typeof DRAWERS[ch], 'function', ch);

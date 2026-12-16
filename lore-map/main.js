@@ -12,7 +12,9 @@ import {
   CLOSED, openDialog, advanceDialog, tickDialog, renderDialog,
   setVisitAvailable, moveSelection, activate,
 } from './dialog.js';
-import { pixelTexture, createMarkers, createSelection } from './overlays.js';
+import { createMarkers, createSelection } from './overlays.js';
+import { pixelTexture } from '../common/texture.js';
+import { fitToWindow } from '../common/screen.js';
 
 const WATER_FRAME_MS = 500;
 
@@ -52,16 +54,7 @@ scene.add(mapPlane);
 const markers = createMarkers(scene, POIS, TILE);
 const selection = createSelection(scene, TILE);
 
-// --- fit to window -------------------------------------------------------------
-screenEl.style.width = `${WIDTH}px`;
-screenEl.style.height = `${HEIGHT}px`;
-
-function fit() {
-  const scale = Math.min(innerWidth / WIDTH, innerHeight / HEIGHT);
-  screenEl.style.setProperty('--scale', scale);
-}
-addEventListener('resize', fit);
-fit();
+fitToWindow(screenEl, WIDTH, HEIGHT);
 
 // --- interaction -----------------------------------------------------------------
 let hovered = null;

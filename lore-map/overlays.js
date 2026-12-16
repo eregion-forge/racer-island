@@ -4,16 +4,7 @@
  */
 import * as THREE from 'three';
 import { markerAnchor, rectToWorld } from './coords.js';
-
-/** Wrap a canvas as a crisp, unfiltered texture. */
-export function pixelTexture(canvas) {
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.magFilter = THREE.NearestFilter;
-  texture.minFilter = THREE.NearestFilter;
-  texture.generateMipmaps = false;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
+import { pixelTexture } from '../common/texture.js';
 
 // A down-pointing arrow: # outline, o fill, . transparent. 8 wide so it sits on whole pixels.
 const ARROW = [
